@@ -1,0 +1,331 @@
+/* Aurelia — Luxury Jewelry (custom Dawn layer) */
+
+:root {
+  --aurelia-ink: #0a0a0a;
+  --aurelia-muted: #6b6b6b;
+  --aurelia-line: rgba(10, 10, 10, 0.12);
+  --aurelia-metal: #9a8264;
+  --aurelia-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Typography polish */
+.header__heading-link .h2,
+.header__heading-link span,
+.header__heading {
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.product-card-wrapper .card__heading,
+.featured-collection .title,
+.collection__title .title {
+  letter-spacing: 0.04em;
+}
+
+.price-item {
+  letter-spacing: 0.06em;
+  font-size: 0.92em;
+}
+
+/* Product cards — quiet luxury hover */
+.product-card-wrapper .card {
+  transition: transform 0.55s var(--aurelia-ease), box-shadow 0.55s var(--aurelia-ease);
+}
+
+.product-card-wrapper:hover .card {
+  transform: translateY(-4px);
+}
+
+.product-card-wrapper .media img {
+  transition: transform 0.8s var(--aurelia-ease);
+}
+
+.product-card-wrapper:hover .media img {
+  transform: scale(1.04);
+}
+
+.product-card-wrapper .card__content {
+  padding-top: 1.2rem;
+}
+
+.product-card-wrapper .card__heading a {
+  text-decoration: none;
+}
+
+.product-card-wrapper .card__heading a:hover {
+  color: var(--aurelia-metal);
+}
+
+/* Buttons — refined edges */
+.button,
+.shopify-challenge__button,
+.customer button {
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+/* Announcement bar */
+.announcement-bar__message {
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+
+/* Luxury hero */
+.aurelia-hero {
+  position: relative;
+  min-height: 88vh;
+  display: grid;
+  place-items: end start;
+  overflow: hidden;
+  color: #fff;
+  background: var(--aurelia-ink);
+}
+
+.aurelia-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.aurelia-hero__media img,
+.aurelia-hero__media .placeholder-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.aurelia-hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.55) 55%, rgba(0, 0, 0, 0.82) 100%),
+    radial-gradient(ellipse at 20% 10%, rgba(154, 130, 100, 0.18), transparent 45%);
+}
+
+.aurelia-hero__content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 4rem 1.5rem 5rem;
+}
+
+@media screen and (min-width: 750px) {
+  .aurelia-hero__content {
+    padding: 5rem 5rem 6.5rem;
+  }
+}
+
+.aurelia-hero__brand {
+  margin: 0 0 1rem;
+  font-size: clamp(2.8rem, 8vw, 6.5rem);
+  line-height: 0.95;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 400;
+  animation: aurelia-rise 1s var(--aurelia-ease) both;
+}
+
+.aurelia-hero__headline {
+  margin: 0 0 0.85rem;
+  max-width: 18ch;
+  font-size: clamp(1.15rem, 2.4vw, 1.65rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  animation: aurelia-rise 1s var(--aurelia-ease) 0.12s both;
+}
+
+.aurelia-hero__text {
+  margin: 0 0 2rem;
+  max-width: 36ch;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 1rem;
+  line-height: 1.55;
+  animation: aurelia-rise 1s var(--aurelia-ease) 0.22s both;
+}
+
+.aurelia-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  animation: aurelia-rise 1s var(--aurelia-ease) 0.32s both;
+}
+
+.aurelia-hero__actions .button {
+  min-width: 11rem;
+}
+
+.aurelia-hero__actions .button--secondary {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.aurelia-hero__actions .button--secondary:hover {
+  border-color: #fff;
+}
+
+/* Collection spotlight */
+.aurelia-spotlight {
+  padding: 4.5rem 0;
+}
+
+.aurelia-spotlight__header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  padding-inline: 1.5rem;
+}
+
+.aurelia-spotlight__eyebrow {
+  margin: 0 0 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: var(--aurelia-metal);
+}
+
+.aurelia-spotlight__title {
+  margin: 0;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.aurelia-spotlight__grid {
+  display: grid;
+  gap: 1rem;
+  padding-inline: 1.5rem;
+  max-width: var(--page-width);
+  margin: 0 auto;
+}
+
+@media screen and (min-width: 750px) {
+  .aurelia-spotlight__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    padding-inline: 5rem;
+  }
+}
+
+.aurelia-spotlight__card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  min-height: 22rem;
+  color: #fff;
+  text-decoration: none;
+}
+
+.aurelia-spotlight__card img,
+.aurelia-spotlight__card .placeholder-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--aurelia-ease);
+}
+
+.aurelia-spotlight__card:hover img {
+  transform: scale(1.06);
+}
+
+.aurelia-spotlight__card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 35%, rgba(0, 0, 0, 0.72) 100%);
+}
+
+.aurelia-spotlight__card-label {
+  position: absolute;
+  left: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 1;
+  margin: 0;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+/* Brand story */
+.aurelia-story {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  padding: 4.5rem 1.5rem;
+  max-width: var(--page-width);
+  margin: 0 auto;
+}
+
+@media screen and (min-width: 990px) {
+  .aurelia-story {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 4rem;
+    padding: 6rem 5rem;
+  }
+}
+
+.aurelia-story__media {
+  overflow: hidden;
+  min-height: 24rem;
+  background: #111;
+}
+
+.aurelia-story__media img,
+.aurelia-story__media .placeholder-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.aurelia-story__eyebrow {
+  margin: 0 0 0.85rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: var(--aurelia-metal);
+}
+
+.aurelia-story__title {
+  margin: 0 0 1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.aurelia-story__text {
+  margin: 0 0 1.75rem;
+  color: var(--aurelia-muted);
+  max-width: 42ch;
+  line-height: 1.65;
+}
+
+@keyframes aurelia-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurelia-hero__brand,
+  .aurelia-hero__headline,
+  .aurelia-hero__text,
+  .aurelia-hero__actions,
+  .product-card-wrapper .card,
+  .product-card-wrapper .media img,
+  .aurelia-spotlight__card img {
+    animation: none !important;
+    transition: none !important;
+  }
+}

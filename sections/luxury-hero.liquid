@@ -1,0 +1,127 @@
+{{ 'aurelia-luxury.css' | asset_url | stylesheet_tag }}
+
+<section class="aurelia-hero" id="AureliaHero-{{ section.id }}">
+  <div class="aurelia-hero__media">
+    {%- if section.settings.image != blank -%}
+      {{
+        section.settings.image
+        | image_url: width: 3840
+        | image_tag:
+          loading: 'eager',
+          fetchpriority: 'high',
+          sizes: '100vw',
+          widths: '750, 1100, 1500, 1780, 2000, 3000, 3840',
+          alt: section.settings.brand
+      }}
+    {%- else -%}
+      {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+  </div>
+
+  <div class="aurelia-hero__overlay" aria-hidden="true"></div>
+
+  <div class="aurelia-hero__content">
+    {%- if section.settings.brand != blank -%}
+      <p class="aurelia-hero__brand">{{ section.settings.brand | escape }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.headline != blank -%}
+      <h1 class="aurelia-hero__headline">{{ section.settings.headline | escape }}</h1>
+    {%- endif -%}
+
+    {%- if section.settings.text != blank -%}
+      <p class="aurelia-hero__text">{{ section.settings.text | escape }}</p>
+    {%- endif -%}
+
+    <div class="aurelia-hero__actions">
+      {%- if section.settings.button_label_1 != blank -%}
+        <a
+          class="button"
+          {% if section.settings.button_link_1 == blank %}
+            role="link" aria-disabled="true"
+          {% else %}
+            href="{{ section.settings.button_link_1 }}"
+          {% endif %}
+        >
+          {{ section.settings.button_label_1 | escape }}
+        </a>
+      {%- endif -%}
+
+      {%- if section.settings.button_label_2 != blank -%}
+        <a
+          class="button button--secondary"
+          {% if section.settings.button_link_2 == blank %}
+            role="link" aria-disabled="true"
+          {% else %}
+            href="{{ section.settings.button_link_2 }}"
+          {% endif %}
+        >
+          {{ section.settings.button_label_2 | escape }}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Luxury hero",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background image"
+    },
+    {
+      "type": "text",
+      "id": "brand",
+      "label": "Brand name",
+      "default": "Aurelia"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "Fine jewelry for quiet moments"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Supporting text",
+      "default": "Hand-finished pieces in gold and precious stones — designed to feel timeless, not trendy."
+    },
+    {
+      "type": "text",
+      "id": "button_label_1",
+      "label": "Primary button label",
+      "default": "Shop collection"
+    },
+    {
+      "type": "url",
+      "id": "button_link_1",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "button_label_2",
+      "label": "Secondary button label",
+      "default": "Our story"
+    },
+    {
+      "type": "url",
+      "id": "button_link_2",
+      "label": "Secondary button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxury hero"
+    }
+  ]
+}
+{% endschema %}

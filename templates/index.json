@@ -1,51 +1,57 @@
 {
   "sections": {
-    "image_banner": {
-      "type": "image-banner",
+    "luxury_hero": {
+      "type": "luxury-hero",
+      "settings": {
+        "brand": "Aurelia",
+        "headline": "Fine jewelry for quiet moments",
+        "text": "Hand-finished pieces in gold and precious stones — designed to feel timeless, not trendy.",
+        "button_label_1": "Shop collection",
+        "button_link_1": "shopify://collections/all",
+        "button_label_2": "Our story",
+        "button_link_2": "shopify://pages/about"
+      }
+    },
+    "collection_spotlight": {
+      "type": "collection-spotlight",
       "blocks": {
-        "heading": {
-          "type": "heading",
+        "rings": {
+          "type": "collection_card",
           "settings": {
-            "heading": "Browse our latest products",
-            "heading_size": "h0"
+            "title": "Rings",
+            "link": "shopify://collections/all"
           }
         },
-        "button": {
-          "type": "buttons",
+        "necklaces": {
+          "type": "collection_card",
           "settings": {
-            "button_label_1": "Shop all",
-            "button_link_1": "shopify://collections/all",
-            "button_style_secondary_1": true,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
+            "title": "Necklaces",
+            "link": "shopify://collections/all"
+          }
+        },
+        "earrings": {
+          "type": "collection_card",
+          "settings": {
+            "title": "Earrings",
+            "link": "shopify://collections/all"
           }
         }
       },
-      "block_order": [
-        "heading",
-        "button"
-      ],
+      "block_order": ["rings", "necklaces", "earrings"],
       "settings": {
-        "image_overlay_opacity": 40,
-        "image_height": "large",
-        "desktop_content_position": "bottom-center",
-        "show_text_box": false,
-        "image_behavior": "none",
-        "desktop_content_alignment": "center",
-        "color_scheme": "scheme-3",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": false,
-        "show_text_below": false
+        "eyebrow": "Collections",
+        "title": "Shop by category",
+        "heading_size": "h1",
+        "color_scheme": "scheme-1"
       }
     },
     "featured_collection": {
       "type": "featured-collection",
       "settings": {
-        "title": "Featured products",
-        "heading_size": "h2",
-        "description": "",
-        "show_description": false,
+        "title": "Best sellers",
+        "heading_size": "h1",
+        "description": "Signature pieces chosen for daily wear and lasting shine.",
+        "show_description": true,
         "description_style": "body",
         "collection": "all",
         "products_to_show": 8,
@@ -53,23 +59,68 @@
         "color_scheme": "scheme-1",
         "full_width": false,
         "show_view_all": true,
-        "view_all_style": "solid",
+        "view_all_style": "outline",
         "enable_desktop_slider": false,
-        "swipe_on_mobile": false,
-        "image_ratio": "adapt",
+        "swipe_on_mobile": true,
+        "image_ratio": "portrait",
         "image_shape": "default",
         "show_secondary_image": true,
         "show_vendor": false,
         "show_rating": false,
-        "quick_add": "none",
+        "quick_add": "standard",
         "columns_mobile": "2",
-        "padding_top": 44,
-        "padding_bottom": 36
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "jewelry_story": {
+      "type": "jewelry-story",
+      "settings": {
+        "eyebrow": "Craft",
+        "title": "Made to be worn every day",
+        "heading_size": "h1",
+        "text": "<p>Every Aurelia piece is finished by hand — from polished gold settings to carefully set stones. Designed for daily wear with lasting weight and quiet shine.</p>",
+        "button_label": "Discover the atelier",
+        "button_link": "shopify://pages/about",
+        "button_style_secondary": true,
+        "color_scheme": "scheme-2"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Private client list",
+            "heading_size": "h1"
+          }
+        },
+        "paragraph": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>New releases, private appointments, and seasonal edits — sent sparingly.</p>"
+          }
+        },
+        "email_form": {
+          "type": "email_form",
+          "settings": {}
+        }
+      },
+      "block_order": ["heading", "paragraph", "email_form"],
+      "settings": {
+        "color_scheme": "scheme-3",
+        "full_width": true,
+        "padding_top": 60,
+        "padding_bottom": 60
       }
     }
   },
   "order": [
-    "image_banner",
-    "featured_collection"
+    "luxury_hero",
+    "collection_spotlight",
+    "featured_collection",
+    "jewelry_story",
+    "newsletter"
   ]
 }
